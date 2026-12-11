@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عيادات اللؤلؤة البيضاء لطب الأسنان | ابتسامة هوليوود وتقويم الأسنان وزراعة الأسنان في تبوك — تبوك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #080f14;
+      --card: #101c26;
+      --primary: #38bdf8;
+      --accent: #5eead4;
+      --text: #f8fafc;
+      --border: rgba(56,189,248,0.25);
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    .glass-nav {
+      background: rgba(10, 10, 14, 0.78);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .active-cat {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: var(--bg) !important;
+      border-color: transparent !important;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    }
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: all 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+    .float-anim {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .live-pill {
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.12) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 4s infinite linear;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient 60fps Interactive Canvas -->
+  <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-65"></canvas>
+
+  <!-- Sticky Glass Navigation -->
+  <header class="fixed top-0 inset-x-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-black text-xl shadow-lg" style="background:linear-gradient(135deg,#38bdf8,#5eead4);color:#080f14;">
+          ع
+        </div>
+        <div>
+          <div class="font-black text-base sm:text-lg leading-tight">عيادات اللؤلؤة البيضاء لطب الأسنان</div>
+          <div class="text-[11px] opacity-70 tracking-wider">WHITE PEARL DENTAL CLINIC • تبوك</div>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-bold">
+        <a href="#services" class="hover:opacity-100 opacity-80 transition">الخدمات والمنتجات</a>
+        <a href="#estimator" class="hover:opacity-100 opacity-80 transition">حاسبة السعر الفورية</a>
+        <a href="#packages" class="hover:opacity-100 opacity-80 transition">الباقات الحصرية</a>
+        <a href="#reviews" class="hover:opacity-100 opacity-80 transition">آراء العملاء</a>
+        <a href="#location" class="hover:opacity-100 opacity-80 transition">الموقع والتواصل</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleCart()" class="relative px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer hover:opacity-95" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);">
+          <span>سلة الطلب</span>
+          <span id="cartCount" class="w-6 h-6 rounded-full text-xs font-black flex items-center justify-center" style="background:#5eead4;color:#080f14;">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative z-10 pt-32 pb-16 md:pt-40 md:pb-24 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2 px-4 py-2 rounded-full text-xs font-extrabold live-pill" style="border:1px solid rgba(56,189,248,0.25);color:#5eead4;">
+          <span>★ 4.9 تقييم قوقل ماب (430+ تقييم)</span>
+          <span>•</span>
+          <span>عيادات أسنان وتجميل</span>
+          <span>•</span>
+          <span>تبوك</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.18]">
+          ابتسامة <span class='gradient-text'>أكثر إشراقاً</span> بأحدث تقنيات طب الأسنان الرقمي
+        </h1>
+
+        <p class="text-base sm:text-lg opacity-80 leading-relaxed max-w-2xl">
+          فينير وعدسات الأسنان بدون برد، التقويم الشفاف، زراعة الأسنان الفورية، وتبييض الليزر تحت إشراف نخبة من الاستشاريين في تبوك.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="#services" class="px-8 py-4 rounded-2xl font-black text-base transition-transform hover:scale-105 shadow-xl" style="background:linear-gradient(135deg,#38bdf8,#5eead4);color:#080f14;">
+            احجز استشارتك وفحصك الآن
+          </a>
+          <a href="#estimator" class="px-7 py-4 rounded-2xl font-bold text-base transition hover:opacity-90" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);">
+            احسب تكلفة طلبك فوراً
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 pt-4">
+          <div class="p-4 sm:p-5 rounded-2xl text-center backdrop-blur-md" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);">
+            <div class="text-xl sm:text-2xl md:text-3xl font-black mb-1" style="color:#5eead4;">+15</div>
+            <div class="text-xs opacity-75">طبيب واستشاري معتمد</div>
+        </div><div class="p-4 sm:p-5 rounded-2xl text-center backdrop-blur-md" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);">
+            <div class="text-xl sm:text-2xl md:text-3xl font-black mb-1" style="color:#5eead4;">3D</div>
+            <div class="text-xs opacity-75">تصميم رقمي للابتسامة</div>
+        </div><div class="p-4 sm:p-5 rounded-2xl text-center backdrop-blur-md" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);">
+            <div class="text-xl sm:text-2xl md:text-3xl font-black mb-1" style="color:#5eead4;">مجاناً</div>
+            <div class="text-xs opacity-75">فتح الملف والاستشارة الأولية</div>
+        </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="relative rounded-[2rem] overflow-hidden p-3 float-anim" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);box-shadow:0 30px 70px rgba(0,0,0,0.45);">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80" alt="عيادات اللؤلؤة البيضاء لطب الأسنان" class="w-full h-[410px] object-cover rounded-[1.5rem]" loading="eager" />
+          <div class="p-4 sm:p-5 flex items-center justify-between gap-3">
+            <div>
+              <div class="text-xs opacity-65">الفرع الرئيسي — تبوك</div>
+              <div class="font-extrabold text-sm mt-0.5">العليا — طريق الملك سعود</div>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0" style="background:rgba(34,197,94,0.16);color:#4ade80;">
+              مفتوح • 10:00 ص – 10:00 م
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Proposition Strip -->
+  <section class="relative z-10 py-8 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto rounded-3xl p-7 md:p-9 flex flex-col md:flex-row items-center justify-between gap-6" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);">
+      <div class="max-w-3xl">
+        <div class="text-xs font-extrabold uppercase tracking-wider mb-1.5" style="color:#5eead4;">جودة معتمدة في مدينة تبوك</div>
+        <p class="text-base md:text-lg leading-relaxed opacity-90">نقدم في عيادات اللؤلؤة البيضاء بحي العليا في تبوك رعاية أسنان متكاملة بدون ألم مع تعقيم أوروبي فائق وخيارات تقسيط ميسرة.</p>
+      </div>
+      <a href="https://wa.me/966552149080" target="_blank" rel="noopener" class="shrink-0 px-6 py-3.5 rounded-2xl font-extrabold text-sm transition hover:opacity-90" style="border:1px solid #5eead4;color:#5eead4;">
+        واتساب مباشر: <span dir="ltr">055 214 9080</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Catalog / Services -->
+  <section id="services" class="relative z-10 py-16 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span class="text-xs font-extrabold tracking-wider" style="color:#5eead4;">قائمة الخدمات والمنتجات</span>
+          <h2 class="text-3xl sm:text-4xl font-black mt-1">اختر ما يناسبك وأضفه لسلة الطلب</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" id="catBar">
+          <button onclick="filterItems('all', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 active-cat" style="border:1px solid rgba(56,189,248,0.25);">جميع العيادات</button><button onclick="filterItems('cosmetic', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 " style="border:1px solid rgba(56,189,248,0.25);">تجميل وابتسامة</button><button onclick="filterItems('ortho', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 " style="border:1px solid rgba(56,189,248,0.25);">تقويم الأسنان</button><button onclick="filterItems('care', this)" class="cat-btn px-5 py-2.5 rounded-full text-sm font-bold transition-all duration-300 " style="border:1px solid rgba(56,189,248,0.25);">علاج وزراعة</button>
+        </div>
+      </div>
+
+      <div id="itemsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Smart Price Estimator (Conversion Booster) -->
+  <section id="estimator" class="relative z-10 py-16 px-4 sm:px-6">
+    <div class="max-w-5xl mx-auto rounded-[2rem] p-7 sm:p-10" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);box-shadow:0 25px 60px rgba(0,0,0,0.35);">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-8" style="border-bottom:1px solid rgba(56,189,248,0.25);">
+        <div>
+          <span class="text-xs font-extrabold tracking-wider" style="color:#5eead4;">أداة التسعير الذكية</span>
+          <h2 class="text-2xl sm:text-3xl font-black mt-1" id="calcTitle">احسب تكلفة طلبك أو حجزك في ثوانٍ</h2>
+        </div>
+        <div class="px-4 py-2 rounded-2xl text-xs font-bold" style="background:rgba(255,255,255,0.04);border:1px solid rgba(56,189,248,0.25);">
+          عرض فوري بدون التزام
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 items-end">
+        <div>
+          <label class="block text-xs font-bold opacity-80 mb-2" id="calcOptLabel">اختر الفئة / النوع</label>
+          <select id="calcType" onchange="recalcEstimate()" class="w-full px-4 py-3.5 rounded-2xl text-sm font-bold outline-none" style="background:#080f14;border:1px solid rgba(56,189,248,0.25);color:#f8fafc;"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold opacity-80 mb-2" id="calcQtyLabel">الكمية / العدد: <span id="calcQtyVal" class="font-black" style="color:#5eead4;">1</span></label>
+          <input id="calcQty" type="range" min="1" max="10" value="1" oninput="recalcEstimate()" class="w-full accent-amber-400 cursor-pointer h-2.5 rounded-lg" />
+          <div class="flex justify-between text-[11px] opacity-55 mt-1"><span>1</span><span>5</span><span>10</span></div>
+        </div>
+
+        <div class="p-5 rounded-2xl flex items-center justify-between" style="background:#080f14;border:1px solid rgba(56,189,248,0.25);">
+          <div>
+            <div class="text-xs opacity-70">التكلفة التقديرية</div>
+            <div class="text-2xl sm:text-3xl font-black mt-0.5" style="color:#38bdf8;"><span id="calcTotal">0</span> <span class="text-xs font-normal">ر.س</span></div>
+          </div>
+          <button onclick="addEstimateToCart()" class="px-5 py-3 rounded-xl font-black text-xs cursor-pointer transition hover:opacity-90" style="background:linear-gradient(135deg,#38bdf8,#5eead4);color:#080f14;">
+            اعتماد وإضافة
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages" class="relative z-10 py-16 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-extrabold tracking-wider" style="color:#5eead4;">باقات التوفير</span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-1">باقات مصممة خصيصاً لعملائنا في تبوك</h2>
+        <p class="text-sm opacity-75 mt-2">احجز الباقة مباشرة عبر واتساب بدون أي رسوم إضافية</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-7">
+        
+        <div class="relative rounded-3xl p-7 transition-all duration-500 hover:-translate-y-2 reveal-card flex flex-col justify-between" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);box-shadow:0 24px 60px rgba(0,0,0,0.4);">
+            <div>
+              
+              <div class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color:#5eead4;">إشراقة سريعة</div>
+              <h3 class="text-2xl font-black mb-3">باقة التنظيف والتبييض</h3>
+              <div class="flex items-baseline gap-1.5 mb-6">
+                  <span class="text-4xl font-black" style="color:#38bdf8;">540</span>
+                  <span class="text-sm opacity-75">ر.س</span>
+              </div>
+              <ul class="space-y-3 mb-8 opacity-90"><li class="flex items-center gap-2.5 text-sm"><span style="color:#5eead4;">✦</span> <span>تنظيف جير وتلميع شامل</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#5eead4;">✦</span> <span>جلسة تبييض ليزر كامل</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#5eead4;">✦</span> <span>فحص وأشعة بانوراما مجانية</span></li></ul>
+            </div>
+            <button onclick="quickOrderPackage('باقة التنظيف والتبييض', 540)" class="w-full py-4 rounded-2xl font-black text-sm transition-all duration-300 hover:opacity-90 cursor-pointer shadow-lg" style="background:linear-gradient(135deg,#38bdf8,#5eead4);color:#080f14;">
+                اطلب الباقة الآن عبر واتساب
+            </button>
+        </div>
+        
+        <div class="relative rounded-3xl p-7 transition-all duration-500 hover:-translate-y-2 reveal-card flex flex-col justify-between" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);box-shadow:0 24px 60px rgba(0,0,0,0.4);">
+            <div>
+              <span class="absolute -top-3.5 left-6 px-3.5 py-1 rounded-full text-xs font-black shadow-lg" style="background:#5eead4;color:#080f14;">وفر 1700 ر.س</span>
+              <div class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color:#5eead4;">الأكثر حجزاً</div>
+              <h3 class="text-2xl font-black mb-3">باقة ابتسامة هوليوود (16 عدسة)</h3>
+              <div class="flex items-baseline gap-1.5 mb-6">
+                  <span class="text-4xl font-black" style="color:#38bdf8;">11900</span>
+                  <span class="text-sm opacity-75">ر.س</span>
+              </div>
+              <ul class="space-y-3 mb-8 opacity-90"><li class="flex items-center gap-2.5 text-sm"><span style="color:#5eead4;">✦</span> <span>16 عدسة إيماكس ألماني</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#5eead4;">✦</span> <span>تصميم رقمي 3D للابتسامة</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#5eead4;">✦</span> <span>تنظيف وعلاج لثة شامل</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#5eead4;">✦</span> <span>ضمان 10 سنوات مكتوب</span></li></ul>
+            </div>
+            <button onclick="quickOrderPackage('باقة ابتسامة هوليوود (16 عدسة)', 11900)" class="w-full py-4 rounded-2xl font-black text-sm transition-all duration-300 hover:opacity-90 cursor-pointer shadow-lg" style="background:linear-gradient(135deg,#38bdf8,#5eead4);color:#080f14;">
+                اطلب الباقة الآن عبر واتساب
+            </button>
+        </div>
+        
+        <div class="relative rounded-3xl p-7 transition-all duration-500 hover:-translate-y-2 reveal-card flex flex-col justify-between" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);box-shadow:0 24px 60px rgba(0,0,0,0.4);">
+            <div>
+              
+              <div class="text-xs font-extrabold uppercase tracking-wider mb-2" style="color:#5eead4;">عناية العائلة</div>
+              <h3 class="text-2xl font-black mb-3">باقة فحص وتنظيف لـ 4 أفراد</h3>
+              <div class="flex items-baseline gap-1.5 mb-6">
+                  <span class="text-4xl font-black" style="color:#38bdf8;">490</span>
+                  <span class="text-sm opacity-75">ر.س</span>
+              </div>
+              <ul class="space-y-3 mb-8 opacity-90"><li class="flex items-center gap-2.5 text-sm"><span style="color:#5eead4;">✦</span> <span>تنظيف وتلميع لـ 4 أشخاص</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#5eead4;">✦</span> <span>تطبيق الفلورايد للأطفال</span></li><li class="flex items-center gap-2.5 text-sm"><span style="color:#5eead4;">✦</span> <span>خصم 25% على العلاجات</span></li></ul>
+            </div>
+            <button onclick="quickOrderPackage('باقة فحص وتنظيف لـ 4 أفراد', 490)" class="w-full py-4 rounded-2xl font-black text-sm transition-all duration-300 hover:opacity-90 cursor-pointer shadow-lg" style="background:linear-gradient(135deg,#38bdf8,#5eead4);color:#080f14;">
+                اطلب الباقة الآن عبر واتساب
+            </button>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="relative z-10 py-16 px-4 sm:px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+        <div>
+          <span class="text-xs font-extrabold tracking-wider" style="color:#5eead4;">آراء عملاء تبوك</span>
+          <h2 class="text-3xl font-black mt-1">تقييم 4.9 ★ على خرائط قوقل</h2>
+        </div>
+        <div class="text-sm opacity-75">من آراء عملائنا</div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-3xl reveal-card" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);">
+            <div class="flex items-center justify-between mb-3">
+                <div class="font-bold text-base">د. فيصل</div>
+                <div class="text-sm tracking-widest" style="color:#5eead4;">★★★★★</div>
+            </div>
+            <p class="text-sm leading-relaxed opacity-85">"تعامل راقي وعيادات نظيفة جداً، عملت تبييض ليزر والنتيجة ممتازة بدون أي تحسس."</p>
+            <div class="mt-4 pt-3 flex items-center justify-between text-xs opacity-50" style="border-top:1px solid rgba(56,189,248,0.25);">
+              <span>من آراء عملائنا</span>
+            </div>
+        </div><div class="p-6 rounded-3xl reveal-card" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);">
+            <div class="flex items-center justify-between mb-3">
+                <div class="font-bold text-base">سارة</div>
+                <div class="text-sm tracking-widest" style="color:#5eead4;">★★★★★</div>
+            </div>
+            <p class="text-sm leading-relaxed opacity-85">"أفضل عيادة تقويم في تبوك، مواعيدهم دقيقة والطبيب يشرح كل خطوة."</p>
+            <div class="mt-4 pt-3 flex items-center justify-between text-xs opacity-50" style="border-top:1px solid rgba(56,189,248,0.25);">
+              <span>من آراء عملائنا</span>
+            </div>
+        </div><div class="p-6 rounded-3xl reveal-card" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);">
+            <div class="flex items-center justify-between mb-3">
+                <div class="font-bold text-base">مشاري</div>
+                <div class="text-sm tracking-widest" style="color:#5eead4;">★★★★★</div>
+            </div>
+            <p class="text-sm leading-relaxed opacity-85">"جربت زراعة الأسنان عندهم، احترافية عالية وبدون ألم."</p>
+            <div class="mt-4 pt-3 flex items-center justify-between text-xs opacity-50" style="border-top:1px solid rgba(56,189,248,0.25);">
+              <span>من آراء عملائنا</span>
+            </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="location" class="relative z-10 pt-16 pb-24 md:pb-12 px-4 sm:px-6 mt-10" style="background:#101c26;border-top:1px solid rgba(56,189,248,0.25);">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-10 pb-12" style="border-bottom:1px solid rgba(56,189,248,0.25);">
+      <div>
+        <div class="font-black text-2xl mb-3">عيادات اللؤلؤة البيضاء لطب الأسنان</div>
+        <p class="text-sm opacity-75 leading-relaxed">ابتسامة هوليوود وتقويم الأسنان وزراعة الأسنان في تبوك — نخدم جميع أحياء تبوك (العليا، المروج، السليمانية، المصيف، الورود، الفيصلية، القادسية، السلام).</p>
+      </div>
+      <div>
+        <div class="font-extrabold text-base mb-3" style="color:#5eead4;">الموقع وساعات العمل</div>
+        <ul class="space-y-2 text-sm opacity-85">
+          <li>📍 تبوك — حي العليا، طريق الملك سعود</li>
+          <li>🕒 ساعات العمل: 10:00 ص – 10:00 م</li>
+          <li>📞 هاتف / واتساب: <span dir="ltr">055 214 9080</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-extrabold text-base mb-3" style="color:#5eead4;">تواصل مباشر</div>
+        <p class="text-sm opacity-75 mb-4">فريقنا جاهز للرد على استفساراتكم وتأكيد الطلبات والحجوزات فوراً.</p>
+        <a href="https://wa.me/966552149080" target="_blank" rel="noopener" class="inline-block px-6 py-3 rounded-2xl font-extrabold text-sm" style="background:linear-gradient(135deg,#38bdf8,#5eead4);color:#080f14;">
+          مراسلة واتساب الآن
+        </a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between text-xs opacity-60 gap-2">
+      <div>© 2026 عيادات اللؤلؤة البيضاء لطب الأسنان — تبوك. جميع الحقوق محفوظة.</div>
+      <div>تصميم وتطوير واجهات أعمال فاخرة</div>
+    </div>
+  </footer>
+
+  <!-- Floating Mobile Quick-Action Bar -->
+  <div class="fixed bottom-4 inset-x-4 z-30 md:hidden flex items-center gap-2 p-2 rounded-2xl shadow-2xl" style="background:rgba(15,15,20,0.92);backdrop-filter:blur(16px);border:1px solid rgba(56,189,248,0.25);">
+    <a href="https://wa.me/966552149080" target="_blank" rel="noopener" class="flex-1 py-3 rounded-xl font-black text-xs text-center" style="background:linear-gradient(135deg,#38bdf8,#5eead4);color:#080f14;">
+      تواصل واتساب
+    </a>
+    <button onclick="toggleCart()" class="flex-1 py-3 rounded-xl font-bold text-xs text-center cursor-pointer" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);">
+      سلة الطلب (<span id="mobileCartCount">0</span>)
+    </button>
+  </div>
+
+  <!-- Slide-Over Cart / Booking Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart()" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+    <div class="absolute top-0 left-0 bottom-0 w-full max-w-md p-6 flex flex-col justify-between overflow-y-auto" style="background:#080f14;border-right:1px solid rgba(56,189,248,0.25);">
+      <div>
+        <div class="flex items-center justify-between pb-4" style="border-bottom:1px solid rgba(56,189,248,0.25);">
+          <h3 class="text-xl font-black">ملخص الطلب / الحجز</h3>
+          <button onclick="toggleCart()" class="w-9 h-9 rounded-xl font-bold cursor-pointer" style="background:#101c26;">✕</button>
+        </div>
+
+        <div id="cartItemsList" class="py-5 space-y-3"></div>
+
+        <div class="space-y-3 pt-4" style="border-top:1px solid rgba(56,189,248,0.25);">
+          <label class="block text-xs font-bold opacity-80">الاسم الكريم</label>
+          <input id="custName" type="text" placeholder="مثال: عبدالعزيز البلوي" class="w-full px-4 py-3 rounded-xl text-sm outline-none" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);color:#f8fafc;" />
+
+          <label class="block text-xs font-bold opacity-80">الحي في تبوك / طريقة الاستلام</label>
+          <select id="custDistrict" class="w-full px-4 py-3 rounded-xl text-sm outline-none" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);color:#f8fafc;">
+            <option value="استلام من الفرع (العليا)">استلام من الفرع (العليا)</option>
+            <option value="حي العليا">توصيل / خدمة منزلية — حي العليا</option>
+            <option value="حي المروج">توصيل / خدمة منزلية — حي المروج</option>
+            <option value="حي السليمانية">توصيل / خدمة منزلية — حي السليمانية</option>
+            <option value="حي المصيف">توصيل / خدمة منزلية — حي المصيف</option>
+            <option value="حي الورود">توصيل / خدمة منزلية — حي الورود</option>
+            <option value="حي الفيصلية">توصيل / خدمة منزلية — حي الفيصلية</option>
+            <option value="حي القادسية">توصيل / خدمة منزلية — حي القادسية</option>
+          </select>
+
+          <label class="block text-xs font-bold opacity-80">الموعد المفضل أو ملاحظات إضافية</label>
+          <input id="custNotes" type="text" placeholder="مثال: اليوم الساعة 8 مساءً" class="w-full px-4 py-3 rounded-xl text-sm outline-none" style="background:#101c26;border:1px solid rgba(56,189,248,0.25);color:#f8fafc;" />
+        </div>
+      </div>
+
+      <div class="pt-5 mt-5" style="border-top:1px solid rgba(56,189,248,0.25);">
+        <div class="flex items-center justify-between text-lg font-black mb-4">
+          <span>الإجمالي التقديري</span>
+          <span style="color:#5eead4;"><span id="cartTotal">0</span> ر.س</span>
+        </div>
+        <button onclick="sendWhatsAppOrder()" class="w-full py-4 rounded-2xl font-black text-base cursor-pointer transition hover:opacity-95 shadow-lg" style="background:linear-gradient(135deg,#38bdf8,#5eead4);color:#080f14;">
+          إرسال الطلب عبر واتساب الآن
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [{'id': 1, 'cat': 'cosmetic', 'name': 'تبييض الأسنان بالليزر البارد (جلسة واحدة)', 'desc': 'تفتيح حتى 8 درجات مع جل حماية حساسية الأسنان.', 'price': 450, 'tag': 'عرض الشهر', 'img': 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=700&q=80'}, {'id': 2, 'cat': 'cosmetic', 'name': 'عدسات الفينير الإيماكس الألماني (للسن الواحد)', 'desc': 'تصميم ثلاثي الأبعاد يحاكي مينا الأسنان الطبيعي بضمان 10 سنوات.', 'price': 850, 'tag': 'الأكثر طلباً', 'img': 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=80'}, {'id': 3, 'cat': 'ortho', 'name': 'تقويم الأسنان الشفاف (الدفعة الأولى)', 'desc': 'قوالب شفافة مريحة قابلة للإزالة مع محاكاة النتيجة قبل البدء.', 'price': 1500, 'tag': 'تقسيط ميسر', 'img': 'https://images.unsplash.com/photo-1598256989800-fe5f95da9787?auto=format&fit=crop&w=700&q=80'}, {'id': 4, 'cat': 'care', 'name': 'تنظيف الجير وتلميع الأسنان بالبروفي جيت', 'desc': 'إزالة التصبغات والجير وحماية اللثة في 30 دقيقة.', 'price': 149, 'tag': 'وقاية', 'img': 'https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=700&q=80'}, {'id': 5, 'cat': 'care', 'name': 'زراعة الأسنان السويسرية مع التاج', 'desc': 'تعويض الأسنان المفقودة بثبات مدى الحياة بدون ألم.', 'price': 2800, 'tag': 'ضمان مدى الحياة', 'img': 'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80'}, {'id': 6, 'cat': 'ortho', 'name': 'تقويم الأسنان المعدني الأمريكي', 'desc': 'متابعة شهرية دقيقة لتصحيح إطباق الأسنان.', 'price': 990, 'tag': 'دفعة أولى', 'img': 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=700&q=80'}];
+    const CALC_CFG = {'title': 'حاسبة ابتسامة هوليوود والعدسات التجميلية', 'optLabel': 'اختر نوع العدسة / التركيبة', 'qtyLabel': 'عدد الأسنان المطلوبة', 'unitName': 'سن', 'minQty': 2, 'maxQty': 20, 'defaultQty': 8, 'options': [{'label': 'فينير إيماكس ألماني', 'unitPrice': 850}, {'label': 'لومينير بدون برد', 'unitPrice': 950}, {'label': 'تاج زيركون تجميلي', 'unitPrice': 750}]};
+    const WHATSAPP_NUMBER = "966552149080";
+    const BRAND_NAME = "عيادات اللؤلؤة البيضاء لطب الأسنان";
+    let cart = [];
+
+    // Initialize Estimator
+    function initEstimator() {
+      document.getElementById('calcTitle').textContent = CALC_CFG.title;
+      document.getElementById('calcOptLabel').textContent = CALC_CFG.optLabel;
+      const qtyInput = document.getElementById('calcQty');
+      qtyInput.min = CALC_CFG.minQty || 1;
+      qtyInput.max = CALC_CFG.maxQty || 10;
+      qtyInput.value = CALC_CFG.defaultQty || 1;
+      const sel = document.getElementById('calcType');
+      sel.innerHTML = CALC_CFG.options.map((o, idx) => `<option value="${idx}">${o.label} (${o.unitPrice} ر.س / ${CALC_CFG.unitName})</option>`).join('');
+      recalcEstimate();
+    }
+
+    function recalcEstimate() {
+      const idx = parseInt(document.getElementById('calcType').value || '0', 10);
+      const qty = parseInt(document.getElementById('calcQty').value || '1', 10);
+      const opt = CALC_CFG.options[idx];
+      document.getElementById('calcQtyLabel').innerHTML = `${CALC_CFG.qtyLabel}: <span class="font-black" style="color:var(--accent);">${qty} ${CALC_CFG.unitName}</span>`;
+      const total = opt.unitPrice * qty;
+      document.getElementById('calcTotal').textContent = total;
+    }
+
+    function addEstimateToCart() {
+      const idx = parseInt(document.getElementById('calcType').value || '0', 10);
+      const qty = parseInt(document.getElementById('calcQty').value || '1', 10);
+      const opt = CALC_CFG.options[idx];
+      const total = opt.unitPrice * qty;
+      cart.push({
+        id: Date.now(),
+        name: `${opt.label} (${qty} ${CALC_CFG.unitName})`,
+        price: total,
+        qty: 1
+      });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function renderItems(filter = 'all') {
+      const grid = document.getElementById('itemsGrid');
+      const list = filter === 'all' ? ITEMS : ITEMS.filter(i => i.cat === filter);
+      grid.innerHTML = list.map(item => `
+        <div class="rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 reveal-card visible" style="background:var(--card);border:1px solid var(--border);">
+          <div>
+            <div class="relative h-52 overflow-hidden">
+              <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover transition duration-500 hover:scale-105" loading="lazy" />
+              <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-extrabold" style="background:rgba(12,12,16,0.8);color:var(--accent);backdrop-filter:blur(8px);">
+                ${item.tag}
+              </span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-extrabold text-lg mb-1.5">${item.name}</h3>
+              <p class="text-xs opacity-75 leading-relaxed">${item.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between">
+            <div class="font-black text-xl" style="color:var(--primary);">${item.price} <span class="text-xs font-normal opacity-75">ر.س</span></div>
+            <button onclick="addToCart(${item.id})" class="px-4 py-2.5 rounded-xl font-extrabold text-xs cursor-pointer transition hover:opacity-90" style="background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--bg);">
+              + أضف للطلب
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterItems(cat, btn) {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active-cat'));
+      if (btn) btn.classList.add('active-cat');
+      renderItems(cat);
+    }
+
+    function addToCart(id) {
+      const found = ITEMS.find(i => i.id === id);
+      if (!found) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ ...found, qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function quickOrderPackage(title, price) {
+      cart.push({ id: Date.now(), name: title, price: price, qty: 1 });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const mobCountEl = document.getElementById('mobileCartCount');
+      const listEl = document.getElementById('cartItemsList');
+      const totalEl = document.getElementById('cartTotal');
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      countEl.textContent = totalQty;
+      if (mobCountEl) mobCountEl.textContent = totalQty;
+      totalEl.textContent = totalPrice;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = '<div class="text-center py-10 text-sm opacity-60">السلة فارغة حالياً — اختر خدمة أو منتجاً للبدء</div>';
+        return;
+      }
+      listEl.innerHTML = cart.map((item, idx) => `
+        <div class="p-3.5 rounded-2xl flex items-center justify-between gap-3" style="background:var(--card);border:1px solid var(--border);">
+          <div>
+            <div class="font-bold text-sm">${item.name}</div>
+            <div class="text-xs opacity-75">${item.price} ر.س × ${item.qty}</div>
+          </div>
+          <button onclick="removeFromCart(${idx})" class="text-xs px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300 cursor-pointer">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(forceOpen = null) {
+      const drawer = document.getElementById('cartDrawer');
+      if (forceOpen === true) drawer.classList.remove('hidden');
+      else if (forceOpen === false) drawer.classList.add('hidden');
+      else drawer.classList.toggle('hidden');
+    }
+
+    function sendWhatsAppOrder() {
+      if (cart.length === 0) {
+        alert('يرجى إضافة خدمة أو منتج واحد على الأقل أولاً.');
+        return;
+      }
+      const name = document.getElementById('custName').value.trim() || 'عميل جديد';
+      const district = document.getElementById('custDistrict').value;
+      const notes = document.getElementById('custNotes').value.trim() || 'لا يوجد';
+      const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      const lines = cart.map(i => `• ${i.name} (العدد: ${i.qty}) = ${i.price * i.qty} ر.س`).join('%0A');
+      const msg = `مرحباً ${BRAND_NAME}، أرغب بتأكيد الطلب التالي:%0A%0A${lines}%0A%0A*الإجمالي:* ${total} ر.س%0A*الاسم:* ${name}%0A*الموقع/الخدمة:* ${district}%0A*ملاحظات:* ${notes}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    }
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal-card').forEach(el => observer.observe(el));
+
+    // Ambient 60fps Particle Motion
+    const canvas = document.getElementById('ambientCanvas');
+    const ctx = canvas.getContext('2d');
+    let w, h, particles = [];
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    for (let i = 0; i < 40; i++) {
+      particles.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.3 + 0.8,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: -Math.random() * 0.4 - 0.15,
+        alpha: Math.random() * 0.5 + 0.15
+      });
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, w, h);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) p.y = h + 10;
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `#5eead4`;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    initEstimator();
+    renderItems('all');
+    updateCartUI();
+  </script>
+</body>
+</html>
